@@ -142,7 +142,7 @@ app.post('/api/evaluate-assessment', async (req, res) => {
 
     const { userId, transcripts } = req.body;
 
-    // Validate incoming data
+    
     if (!userId || !transcripts) {
       return res.status(400).json({
         error: 'User ID and transcripts are required.'
@@ -157,13 +157,11 @@ app.post('/api/evaluate-assessment', async (req, res) => {
         error: 'User not found.'
       });
     }
-
-    // Get all three answers
     const answer1 = transcripts[1] || '';
     const answer2 = transcripts[2] || '';
     const answer3 = transcripts[3] || '';
 
-    // Gemini assessment prompt
+    
     const prompt = `
       You are Toki, a friendly but honest English communication coach.
 
@@ -209,7 +207,6 @@ app.post('/api/evaluate-assessment', async (req, res) => {
       }
     `;
 
-    // Get Gemini evaluation
     const evaluation = await callGeminiWithFallback(prompt);
 
     // Validate and normalize score
@@ -233,7 +230,6 @@ app.post('/api/evaluate-assessment', async (req, res) => {
       assignedLevel = 1;
     }
 
-    // Save assessment result in MongoDB
     const updatedUser = await User.findByIdAndUpdate(
       userId,
       {
